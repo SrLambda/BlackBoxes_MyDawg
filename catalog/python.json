@@ -1,0 +1,1262 @@
+{
+  "Tipos de datos": {
+    "_description": "Estructuras para representar valores, colecciones y datos tabulares.",
+    "Colecciones": {
+      "_description": "Agrupa, cuenta u ordena valores con contenedores de Python.",
+      "Colecciones básicas": {
+        "_description": "Contenedores integrados: listas, tuplas, conjuntos y diccionarios.",
+        "Listas": {
+          "description": "Declara una lista mutable.",
+          "body": [
+            "${1:items} = [${2:element}]$0"
+          ],
+          "implementation": "Agrupa los elementos entre corchetes y asigna la lista a una variable.\n\n**Requisitos:** Sin dependencias adicionales."
+        },
+        "Tuplas": {
+          "description": "Declara una tupla de un elemento; la coma distingue la tupla de una expresión entre paréntesis.",
+          "body": [
+            "${1:items} = (${2:element},)$0"
+          ],
+          "implementation": "Agrupa el elemento entre paréntesis y deja la coma final.\n\n**Requisitos:** Sin dependencias adicionales."
+        },
+        "Conjuntos": {
+          "description": "Declara un conjunto.",
+          "body": [
+            "${1:items} = {${2:element}}$0"
+          ],
+          "implementation": "Coloca los valores entre llaves para descartar duplicados.\n\n**Requisitos:** Sin dependencias adicionales."
+        },
+        "Diccionarios": {
+          "description": "Declara un diccionario con un par clave-valor.",
+          "body": [
+            "${1:mapping} = {${2:key}: ${3:value}}$0"
+          ],
+          "implementation": "Asocia una clave y su valor con dos puntos y encierra el par entre llaves.\n\n**Requisitos:** Sin dependencias adicionales."
+        }
+      },
+      "Módulo collections": {
+        "_description": "Contenedores especializados de la biblioteca estándar.",
+        "Counter": {
+          "description": "Cuenta los elementos de un iterable.",
+          "body": [
+            "${1:counts} = Counter(${2:iterable})$0"
+          ],
+          "insertions": {
+            "start": [
+              "from collections import Counter"
+            ]
+          },
+          "implementation": "Pasa el iterable al constructor y consulta el resultado por elemento.\n\n**Requisitos:** Módulo `collections` de la biblioteca estándar."
+        },
+        "defaultdict": {
+          "description": "Crea un diccionario con una fábrica para claves ausentes.",
+          "body": [
+            "${1:groups} = defaultdict(${2:list})$0"
+          ],
+          "insertions": {
+            "start": [
+              "from collections import defaultdict"
+            ]
+          },
+          "implementation": "Pasa una función fábrica al constructor para generar el valor ausente.\n\n**Requisitos:** Módulo `collections` de la biblioteca estándar."
+        },
+        "deque": {
+          "description": "Inicializa una cola de doble extremo a partir de un iterable.",
+          "body": [
+            "${1:queue} = deque(${2:iterable})$0"
+          ],
+          "insertions": {
+            "start": [
+              "from collections import deque"
+            ]
+          },
+          "implementation": "Pasa el iterable al constructor y opera en ambos extremos de la cola.\n\n**Requisitos:** Módulo `collections` de la biblioteca estándar."
+        },
+        "namedtuple()": {
+          "description": "Define un tipo de tupla con un campo nombrado.",
+          "body": [
+            "${1:Record} = namedtuple(\"${1}\", \"${2:field_name}\")$0"
+          ],
+          "insertions": {
+            "start": [
+              "from collections import namedtuple"
+            ]
+          },
+          "implementation": "Da al tipo un nombre y uno o más campos identificados por nombre.\n\n**Requisitos:** Módulo `collections` de la biblioteca estándar."
+        },
+        "OrderedDict": {
+          "description": "Inicializa un diccionario ordenado cuando necesitas operaciones explícitas de reordenamiento.",
+          "body": [
+            "${1:ordered_items} = OrderedDict(${2:pairs})$0"
+          ],
+          "insertions": {
+            "start": [
+              "from collections import OrderedDict"
+            ]
+          },
+          "implementation": "Construye el mapa a partir de pares clave-valor.\n\n**Requisitos:** Módulo `collections` de la biblioteca estándar."
+        },
+        "ChainMap": {
+          "description": "Consulta varios diccionarios por prioridad sin copiarlos.",
+          "body": [
+            "${1:combined} = ChainMap(${2:primary_mapping}, ${3:fallback_mapping})$0"
+          ],
+          "insertions": {
+            "start": [
+              "from collections import ChainMap"
+            ]
+          },
+          "implementation": "Coloca primero el diccionario que debe tener prioridad en la búsqueda.\n\n**Requisitos:** Módulo `collections` de la biblioteca estándar."
+        }
+      }
+    },
+    "DataFrames (pandas)": {
+      "_description": "Construcción y transformación de tablas con pandas.",
+      "Crear un DataFrame": {
+        "description": "Crea un **DataFrame** a partir de datos en memoria. Requiere datos compatibles con el constructor.",
+        "body": [
+          "${1:dataframe} = pd.DataFrame(${2:data})$0"
+        ],
+        "insertions": {
+          "start": [
+            "import pandas as pd"
+          ]
+        },
+        "implementation": "Pasa los datos al constructor y guarda la tabla resultante.\n\n**Requisitos:** pandas instalado."
+      },
+      "Inspeccionar filas, dimensiones y tipos": {
+        "description": "Consulta las **primeras filas**, las dimensiones y los tipos de columna.",
+        "body": [
+          "print(${1:dataframe}.head(${2:5}))",
+          "print(${1}.shape)",
+          "print(${1}.dtypes)$0"
+        ],
+        "implementation": "Consulta las primeras filas, el tamaño y los tipos a través de los atributos del objeto.\n\n**Requisitos:** pandas y un DataFrame existente."
+      },
+      "Seleccionar columnas": {
+        "description": "Obtiene un **DataFrame** con las columnas indicadas. Requiere nombres de columna existentes.",
+        "body": [
+          "${1:selected} = ${2:dataframe}.loc[:, [${3:\"column_name\"}]]$0"
+        ],
+        "implementation": "Usa la selección por etiquetas y especifica los nombres de las columnas.\n\n**Requisitos:** pandas y un DataFrame existente."
+      },
+      "Filtrar filas por condición": {
+        "description": "Selecciona filas mediante una **máscara booleana** alineada con el índice del DataFrame.",
+        "body": [
+          "${1:filtered} = ${2:dataframe}.loc[${3:condition}]$0"
+        ],
+        "implementation": "Aplica la condición a la selección por etiquetas para conservar únicamente las filas coincidentes.\n\n**Requisitos:** pandas y un DataFrame existente."
+      },
+      "Crear o modificar una columna": {
+        "description": "Asigna un **valor o una expresión** a una columna. Si el nombre ya existe, reemplaza su contenido.",
+        "body": [
+          "${1:dataframe}[${2:\"column_name\"}] = ${3:value}$0"
+        ],
+        "implementation": "Selecciona la columna por nombre y asígnale el valor o la expresión.\n\n**Requisitos:** pandas y un DataFrame existente."
+      },
+      "Ordenar filas por columna": {
+        "description": "Devuelve una tabla ordenada por una **columna existente**, sin modificar el original.",
+        "body": [
+          "${1:sorted_rows} = ${2:dataframe}.sort_values(",
+          "    by=${3:\"column_name\"},",
+          "    ascending=${4:True},",
+          ")$0"
+        ],
+        "implementation": "Indica la columna y el sentido de ordenación y guarda el nuevo DataFrame.\n\n**Requisitos:** pandas y un DataFrame existente."
+      },
+      "Detectar valores faltantes": {
+        "description": "Cuenta los **valores faltantes** de cada columna.",
+        "body": [
+          "${1:missing_counts} = ${2:dataframe}.isna().sum()$0"
+        ],
+        "implementation": "Identifica las celdas ausentes y suma la máscara por columna.\n\n**Requisitos:** pandas y un DataFrame existente."
+      },
+      "Agrupar y resumir datos": {
+        "description": "Agrupa por una columna y calcula un **resumen** de otra. La agregación debe ser compatible con el tipo de los datos.",
+        "body": [
+          "${1:summary} = (",
+          "    ${2:dataframe}.groupby(${3:\"group_column\"})[${4:\"value_column\"}]",
+          "    .agg(${5:\"sum\"})",
+          ")$0"
+        ],
+        "implementation": "Agrupa por la columna elegida y aplica la agregación a la columna de valores.\n\n**Requisitos:** pandas y un DataFrame existente."
+      }
+    },
+    "Tipos de datos avanzados": {
+      "_description": "Registros, enumeraciones, números decimales y marcas de tiempo.",
+      "Registro de datos con dataclass": {
+        "description": "Representa datos con una clase de registro.",
+        "body": [
+          "@dataclass",
+          "class ${1:Record}:",
+          "    ${2:field_name}: ${3:str}$0"
+        ],
+        "insertions": {
+          "start": [
+            "from dataclasses import dataclass"
+          ]
+        },
+        "implementation": "Anota los campos y aplica el decorador para que Python genere el inicializador.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Enumeración con Enum": {
+        "description": "Define un conjunto cerrado de identificadores.",
+        "body": [
+          "class ${1:Choice}(Enum):",
+          "    ${2:MEMBER} = ${3:1}$0"
+        ],
+        "insertions": {
+          "start": [
+            "from enum import Enum"
+          ]
+        },
+        "implementation": "Declara los miembros como atributos de una subclase de Enum.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Decimales de precisión controlada": {
+        "description": "Representa un número decimal a partir de texto.",
+        "body": [
+          "${1:amount} = Decimal(\"${2:value}\")$0"
+        ],
+        "insertions": {
+          "start": [
+            "from decimal import Decimal"
+          ]
+        },
+        "implementation": "Pasa una cadena al constructor para evitar arrastrar la representación de un número flotante.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Fecha y hora con zona horaria": {
+        "description": "Obtiene una marca de tiempo inequívoca.",
+        "body": [
+          "${1:timestamp} = datetime.now(timezone.utc)$0"
+        ],
+        "insertions": {
+          "start": [
+            "import  timezone",
+            "from datetime import datetime"
+          ]
+        },
+        "implementation": "Solicita la fecha y hora actual con la zona UTC explícita.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      }
+    }
+  },
+  "Funcionalidades": {
+    "_description": "Construcciones habituales para escribir y organizar código Python.",
+    "Control de flujo": {
+      "_description": "Ramas condicionales e iteraciones.",
+      "if": {
+        "description": "Ejecuta un bloque **solo si** se cumple una condición.",
+        "body": [
+          "if ${1:condition}:",
+          "    $0"
+        ],
+        "implementation": "Coloca la condición después de if y escribe el cuerpo indentado.\n\n**Requisitos:** Python, sin dependencias externas."
+      },
+      "if-else": {
+        "description": "Elige entre **dos bloques** según se cumpla o no una condición.",
+        "body": [
+          "if ${1:condition}:",
+          "    ${2:pass}",
+          "else:",
+          "    $0"
+        ],
+        "implementation": "Coloca la condición en if y la alternativa en else.\n\n**Requisitos:** Python, sin dependencias externas."
+      },
+      "if-elif-else": {
+        "description": "Evalúa **varias condiciones en orden** y ejecuta una alternativa si ninguna se cumple.",
+        "body": [
+          "if ${1:condition}:",
+          "    ${2:pass}",
+          "elif ${3:other_condition}:",
+          "    ${4:pass}",
+          "else:",
+          "    $0"
+        ],
+        "implementation": "Ordena las condiciones entre if y elif y reserva else para el caso restante.\n\n**Requisitos:** Python, sin dependencias externas."
+      },
+      "for": {
+        "description": "Recorre los elementos de un **iterable**, como una lista o una cadena.",
+        "body": [
+          "for ${1:item} in ${2:items}:",
+          "    $0"
+        ],
+        "implementation": "Indica el nombre del elemento y el iterable; escribe la acción en el cuerpo.\n\n**Requisitos:** Python, sin dependencias externas."
+      },
+      "for-range": {
+        "description": "Repite un bloque para cada número generado por `range()`.",
+        "body": [
+          "for ${1:i} in range(${2:count}):",
+          "    $0"
+        ],
+        "implementation": "Configura el límite de range y escribe lo que debe repetirse.\n\n**Requisitos:** Python, sin dependencias externas."
+      },
+      "while": {
+        "description": "Repite un bloque **mientras** una condición sea verdadera.",
+        "body": [
+          "while ${1:condition}:",
+          "    $0"
+        ],
+        "implementation": "Escribe la condición de continuidad y actualiza el estado en el cuerpo cuando corresponda.\n\n**Requisitos:** Python, sin dependencias externas."
+      }
+    },
+    "Funciones y estructuras": {
+      "_description": "Declaración de funciones, expresiones lambda y clases.",
+      "function": {
+        "description": "Define una **función** con parámetros y un cuerpo personalizables.",
+        "body": [
+          "def ${1:function_name}(${2}):",
+          "    ${3:pass}$0"
+        ],
+        "implementation": "Declara el nombre y los parámetros con def y escribe el cuerpo indentado.\n\n**Requisitos:** Python, sin dependencias externas."
+      },
+      "lambda": {
+        "description": "Define una función anónima de una sola expresión, sin imponer dónde usarla.",
+        "body": [
+          "lambda ${1:parameters}: ${2:expression}$0"
+        ],
+        "implementation": "Escribe los parámetros y una sola expresión, cuyo valor se devuelve.\n\n**Requisitos:** Sin dependencias adicionales."
+      },
+      "class": {
+        "description": "Define una **clase** con un cuerpo personalizable.",
+        "body": [
+          "class ${1:ClassName}:",
+          "    ${2:pass}$0"
+        ],
+        "implementation": "Declara el nombre de la clase y añade métodos o atributos al cuerpo.\n\n**Requisitos:** Python, sin dependencias externas."
+      }
+    },
+    "Módulos e importaciones": {
+      "_description": "Formas de dar acceso a módulos o símbolos externos.",
+      "import": {
+        "description": "Importa un **módulo** para acceder a sus componentes.",
+        "body": [
+          "import ${1:module}$0"
+        ],
+        "implementation": "Identifica el módulo y accede a sus miembros con su nombre calificado.\n\n**Requisitos:** Python, sin dependencias externas."
+      },
+      "import-as": {
+        "description": "Importa un módulo con un **alias**.",
+        "body": [
+          "import ${1:module} as ${2:alias}$0"
+        ],
+        "implementation": "Indica el módulo y el alias que usarás en el resto del archivo.\n\n**Requisitos:** Python, sin dependencias externas."
+      },
+      "from-import": {
+        "description": "Importa un **nombre** específico desde un módulo.",
+        "body": [
+          "from ${1:module} import ${2:name}$0"
+        ],
+        "implementation": "Especifica el módulo de origen y el nombre que quieres traer al ámbito actual.\n\n**Requisitos:** Python, sin dependencias externas."
+      }
+    },
+    "Gestores de contexto": {
+      "_description": "Administración de recursos mediante bloques con alcance definido.",
+      "with": {
+        "description": "Usa un **gestor de contexto** para administrar un recurso durante el bloque.",
+        "body": [
+          "with ${1:context_manager} as ${2:resource}:",
+          "    $0"
+        ],
+        "implementation": "Proporciona el gestor y el nombre opcional del recurso para usarlo dentro del bloque.\n\n**Requisitos:** Python, sin dependencias externas."
+      },
+      "with-open": {
+        "description": "Abre un archivo y garantiza su **cierre al salir del bloque**, incluso si ocurre una excepción.",
+        "body": [
+          "with open(${1:path}, ${2:\"r\"}) as ${3:file}:",
+          "    $0"
+        ],
+        "implementation": "Especifica la ruta y el modo de apertura; usa el archivo solo dentro del bloque.\n\n**Requisitos:** Python, sin dependencias externas."
+      }
+    },
+    "Manejo de errores": {
+      "_description": "Captura, señalización y encadenamiento de excepciones.",
+      "try-except": {
+        "description": "Captura un error esperado sin ocultar otros fallos.",
+        "body": [
+          "try:",
+          "    ${1:pass}",
+          "except ${2:ValueError} as ${3:error}:",
+          "    ${4:pass}$0"
+        ],
+        "implementation": "Coloca la operación en try y limita except a la excepción que sabes tratar.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "try-except-else-finally": {
+        "description": "Separa el tratamiento de errores, el caso exitoso y la limpieza.",
+        "body": [
+          "try:",
+          "    ${1:pass}",
+          "except ${2:ValueError}:",
+          "    ${3:pass}",
+          "else:",
+          "    ${4:pass}",
+          "finally:",
+          "    ${5:pass}$0"
+        ],
+        "implementation": "Captura el error en except, usa else para el éxito y finally para la limpieza.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Lanzar una excepción": {
+        "description": "Señala explícitamente una condición que impide continuar.",
+        "body": [
+          "raise ${1:ValueError}(\"${2:message}\")$0"
+        ],
+        "implementation": "Selecciona el tipo de excepción y describe la causa en el mensaje.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Encadenar excepciones": {
+        "description": "Traduce un error sin perder su causa original.",
+        "body": [
+          "try:",
+          "    ${1:pass}",
+          "except ${2:ValueError} as error:",
+          "    raise ${3:RuntimeError}(\"${4:message}\") from error$0"
+        ],
+        "implementation": "Captura la excepción y encadena la nueva con raise from.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Definir una excepción propia": {
+        "description": "Identifica un fallo propio del dominio.",
+        "body": [
+          "class ${1:DomainError}(Exception):",
+          "    \"\"\"${2:Describe the error.}\"\"\"$0"
+        ],
+        "implementation": "Declara un tipo que herede de Exception y delimita cuándo se utiliza.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      }
+    },
+    "Entrada y salida": {
+      "_description": "Lectura de entrada, conversiones y escritura a archivos.",
+      "Leer entrada interactiva": {
+        "description": "Lee una respuesta introducida en la terminal.",
+        "body": [
+          "${1:value} = input(\"${2:prompt}\")$0"
+        ],
+        "implementation": "Pasa el mensaje a input y guarda el texto devuelto.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Convertir texto a número con validación": {
+        "description": "Convierte entrada textual y prevé un formato inválido.",
+        "body": [
+          "try:",
+          "    ${1:number} = ${2:int}(${3:text})",
+          "except ValueError:",
+          "    ${4:pass}$0"
+        ],
+        "implementation": "Coloca la conversión en try y decide qué hacer ante ValueError.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Escribir texto en un archivo": {
+        "description": "Guarda contenido de texto en disco.",
+        "body": [
+          "Path(\"${1:path}\").write_text(${2:text}, encoding=\"utf-8\")$0"
+        ],
+        "insertions": {
+          "start": [
+            "from pathlib import Path"
+          ]
+        },
+        "implementation": "Construye la ruta y escribe el contenido en UTF-8.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Escribir JSON": {
+        "description": "Serializa datos estructurados a un archivo JSON.",
+        "body": [
+          "with open(\"${1:path}\", \"w\", encoding=\"utf-8\") as output:",
+          "    json.dump(${2:data}, output, ensure_ascii=False, indent=2)$0"
+        ],
+        "insertions": {
+          "start": [
+            "import json"
+          ]
+        },
+        "implementation": "Abre el destino en modo escritura y transmite los datos al serializador.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Escribir filas CSV": {
+        "description": "Vuelca filas tabulares a un archivo CSV.",
+        "body": [
+          "with open(\"${1:path}\", \"w\", encoding=\"utf-8\", newline=\"\") as output:",
+          "    writer = csv.writer(output)",
+          "    writer.writerows(${2:rows})$0"
+        ],
+        "insertions": {
+          "start": [
+            "import csv"
+          ]
+        },
+        "implementation": "Abre el archivo con newline vacío y pasa las filas al escritor.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      }
+    },
+    "Concurrencia y asincronía": {
+      "_description": "Corrutinas, grupos de tareas y ejecución en hilos.",
+      "Definir una corrutina": {
+        "description": "Declara una función que puede suspenderse.",
+        "body": [
+          "async def ${1:run}(${2:parameters}):",
+          "    ${3:pass}$0"
+        ],
+        "implementation": "Usa async def y coloca las operaciones asíncronas en el cuerpo.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Ejecutar una corrutina desde un script": {
+        "description": "Inicia una corrutina desde código síncrono.",
+        "body": [
+          "${1:result} = asyncio.run(${2:coroutine})$0"
+        ],
+        "insertions": {
+          "start": [
+            "import asyncio"
+          ]
+        },
+        "implementation": "Pasa el objeto corrutina a asyncio.run fuera de otro bucle activo.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Ejecutar tareas con TaskGroup": {
+        "description": "Coordina la vida de una tarea asíncrona.",
+        "body": [
+          "async with asyncio.TaskGroup() as group:",
+          "    ${1:task} = group.create_task(${2:coroutine})",
+          "${3:result} = ${1}.result()$0"
+        ],
+        "insertions": {
+          "start": [
+            "import asyncio"
+          ]
+        },
+        "implementation": "Crea la tarea dentro del grupo y consulta su resultado al salir del contexto.\n\n**Requisitos:** Python 3.11 o posterior; insertar dentro de una corrutina."
+      },
+      "Procesar tareas con ThreadPoolExecutor": {
+        "description": "Distribuye trabajo independiente entre hilos.",
+        "body": [
+          "with ThreadPoolExecutor() as executor:",
+          "    ${1:results} = list(executor.map(${2:process_item}, ${3:items}))$0"
+        ],
+        "insertions": {
+          "start": [
+            "from concurrent.futures import ThreadPoolExecutor"
+          ]
+        },
+        "implementation": "Pasa la función y el iterable a map dentro del contexto del ejecutor.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      }
+    }
+  },
+  "Pruebas": {
+    "_description": "Casos, subpruebas y excepciones esperadas con unittest.",
+    "Caso de prueba con unittest": {
+      "description": "Comprueba un resultado con unittest.",
+      "body": [
+        "class ${1:TestBehavior}(unittest.TestCase):",
+        "    def test_${2:behavior}(self):",
+        "        self.assertEqual(${3:actual}, ${4:expected})$0"
+      ],
+      "insertions": {
+        "start": [
+          "import unittest"
+        ]
+      },
+      "implementation": "Define un método de prueba en TestCase y compara el valor obtenido con el esperado.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+    },
+    "Probar una excepción esperada": {
+      "description": "Comprueba que una operación rechaza un caso inválido.",
+      "body": [
+        "with self.assertRaises(${1:ValueError}):",
+        "    ${2:operation}()$0"
+      ],
+      "implementation": "Ejecuta la operación dentro de assertRaises y selecciona el tipo esperado.\n\n**Requisitos:** Insertar en un método unittest.TestCase."
+    },
+    "Ejecutar variantes con subTest": {
+      "description": "Evalúa variantes sin perder la identificación de cada caso.",
+      "body": [
+        "for case in ${1:cases}:",
+        "    with self.subTest(case=case):",
+        "        self.assertEqual(${2:evaluate}(case), ${3:expected_for}(case))$0"
+      ],
+      "implementation": "Envuelve cada comprobación en subTest y calcula el resultado esperado para esa variante.\n\n**Requisitos:** Insertar en un método unittest.TestCase."
+    }
+  },
+  "Setups": {
+    "_description": "Plantillas para configurar aplicaciones, automatizar tareas y analizar datos.",
+    "Aplicación CLI": {
+      "_description": "Punto de entrada y argumentos para una interfaz de línea de comandos.",
+      "main + argparse": {
+        "description": "Prepara una CLI con un argumento posicional y un cuerpo editable.",
+        "body": [
+          "def main():",
+          "    parser = argparse.ArgumentParser(description=\"${1:description}\")",
+          "    parser.add_argument(\"${2:argument_name}\")",
+          "    ${3:args} = parser.parse_args()",
+          "    ${4:pass}$0"
+        ],
+        "insertions": {
+          "start": [
+            "import argparse"
+          ],
+          "footer": [
+            "if __name__ == \"__main__\":",
+            "    main()"
+          ]
+        },
+        "implementation": "Declara el argumento con argparse, procesa el resultado en main y deja la llamada protegida al final.\n\n**Requisitos:** Sin dependencias adicionales."
+      }
+    },
+    "Configuración": {
+      "_description": "Carga de parámetros desde el entorno o archivos.",
+      "Variables de entorno": {
+        "_description": "Lectura de valores de entorno obligatorios u opcionales.",
+        "Leer una variable obligatoria": {
+          "description": "Obtiene un valor de configuración obligatorio.",
+          "body": [
+            "${1:value} = os.environ[\"${2:VARIABLE_NAME}\"]$0"
+          ],
+          "insertions": {
+            "start": [
+              "import os"
+            ]
+          },
+          "implementation": "Accede al nombre en os.environ; al faltar la clave, Python lanza KeyError.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+        },
+        "Leer una variable con valor predeterminado": {
+          "description": "Obtiene un valor opcional sin fallar al faltar la variable.",
+          "body": [
+            "${1:value} = os.getenv(\"${2:VARIABLE_NAME}\", \"${3:default}\")$0"
+          ],
+          "insertions": {
+            "start": [
+              "import os"
+            ]
+          },
+          "implementation": "Pasa el nombre y el valor de respaldo a os.getenv.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+        }
+      },
+      "Archivos de configuración": {
+        "_description": "Lectura de opciones y secciones almacenadas en TOML o INI.",
+        "Cargar configuración TOML": {
+          "description": "Carga una configuración TOML desde disco.",
+          "body": [
+            "with open(\"${1:path}\", \"rb\") as source:",
+            "    ${2:config} = tomllib.load(source)$0"
+          ],
+          "insertions": {
+            "start": [
+              "import tomllib"
+            ]
+          },
+          "implementation": "Abre el archivo en modo binario y entrega el flujo a tomllib.load.\n\n**Requisitos:** Python 3.11 o posterior y un archivo TOML válido."
+        },
+        "Cargar configuración INI": {
+          "description": "Carga secciones y opciones de un archivo INI.",
+          "body": [
+            "${1:config} = ConfigParser()",
+            "with open(\"${2:path}\", encoding=\"utf-8\") as source:",
+            "    ${1}.read_file(source)$0"
+          ],
+          "insertions": {
+            "start": [
+              "from configparser import ConfigParser"
+            ]
+          },
+          "implementation": "Crea un ConfigParser y lee el archivo UTF-8 completo.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+        }
+      }
+    },
+    "Carga de archivos": {
+      "_description": "Lectura de archivos de texto y datos estructurados.",
+      "Texto": {
+        "_description": "Lectura completa o línea por línea en UTF-8.",
+        "Leer texto con pathlib": {
+          "description": "Recupera todo el texto de un archivo.",
+          "body": [
+            "${1:text} = Path(\"${2:path}\").read_text(encoding=\"utf-8\")$0"
+          ],
+          "insertions": {
+            "start": [
+              "from pathlib import Path"
+            ]
+          },
+          "implementation": "Crea la ruta y lee su contenido con codificación explícita.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+        },
+        "Procesar un archivo línea por línea": {
+          "description": "Procesa un archivo de texto sin cargarlo completo.",
+          "body": [
+            "with open(\"${1:path}\", encoding=\"utf-8\") as source:",
+            "    for ${2:line} in source:",
+            "        ${3:pass}$0"
+          ],
+          "implementation": "Abre el archivo dentro de un contexto e itera sobre sus líneas.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+        }
+      },
+      "JSON": {
+        "_description": "Carga de datos JSON a objetos de Python.",
+        "Cargar un archivo JSON": {
+          "description": "Convierte un archivo JSON a datos utilizables en Python.",
+          "body": [
+            "with open(\"${1:path}\", encoding=\"utf-8\") as source:",
+            "    ${2:data} = json.load(source)$0"
+          ],
+          "insertions": {
+            "start": [
+              "import json"
+            ]
+          },
+          "implementation": "Abre el archivo en UTF-8 y pásalo a json.load.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+        }
+      },
+      "CSV": {
+        "_description": "Lectura de registros tabulares con encabezados.",
+        "Leer filas CSV como diccionarios": {
+          "description": "Carga registros tabulares con nombres de columna.",
+          "body": [
+            "with open(\"${1:path}\", encoding=\"utf-8\", newline=\"\") as source:",
+            "    ${2:rows} = list(csv.DictReader(source))$0"
+          ],
+          "insertions": {
+            "start": [
+              "import csv"
+            ]
+          },
+          "implementation": "Lee la primera fila como encabezado mediante DictReader y materializa los registros.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+        }
+      }
+    },
+    "Logging": {
+      "_description": "Configuración del registro y captura de trazas.",
+      "Configurar nivel y formato": {
+        "description": "Establece el nivel y el formato del registro de la aplicación.",
+        "body": [
+          "logging.basicConfig(",
+          "    level=logging.${1:INFO},",
+          "    format=\"%(levelname)s %(name)s %(message)s\",",
+          ")$0"
+        ],
+        "insertions": {
+          "start": [
+            "import logging"
+          ]
+        },
+        "implementation": "Configura el registrador raíz con el nivel y patrón de mensajes deseados.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Registrar una excepción con su traza": {
+        "description": "Registra un error junto con su traza.",
+        "body": [
+          "logging.getLogger(__name__).exception(\"${1:message}\")$0"
+        ],
+        "insertions": {
+          "start": [
+            "import logging"
+          ]
+        },
+        "implementation": "Invoca exception sobre el registrador del módulo desde un manejador activo.\n\n**Requisitos:** Usar dentro de un manejador except para incluir la traza."
+      }
+    },
+    "Cliente HTTP": {
+      "_description": "Peticiones web con límite de espera y manejo de respuestas.",
+      "Realizar una petición GET con tiempo de espera": {
+        "description": "Obtiene datos de un servidor mediante GET.",
+        "body": [
+          "with urlopen(\"${1:url}\", timeout=${2:10}) as response:",
+          "    ${3:payload} = response.read()$0"
+        ],
+        "insertions": {
+          "start": [
+            "from urllib.request import urlopen"
+          ]
+        },
+        "implementation": "Abre la URL con un tiempo de espera y lee los bytes de la respuesta.\n\n**Requisitos:** Una URL HTTP(S) de confianza."
+      },
+      "Enviar JSON y tratar errores HTTP": {
+        "description": "Envía un documento JSON y permite tratar una respuesta HTTP de error.",
+        "body": [
+          "request = Request(",
+          "    \"${1:url}\",",
+          "    data=json.dumps(${2:payload}).encode(\"utf-8\"),",
+          "    headers={\"Content-Type\": \"application/json\"},",
+          "    method=\"POST\",",
+          ")",
+          "try:",
+          "    with urlopen(request, timeout=${3:10}) as response:",
+          "        ${4:body} = response.read()",
+          "except HTTPError as error:",
+          "    ${5:pass}$0"
+        ],
+        "insertions": {
+          "start": [
+            "import json",
+            "from urllib.error import HTTPError",
+            "from urllib.request import Request, urlopen"
+          ]
+        },
+        "implementation": "Serializa el cuerpo, configura la cabecera JSON y añade el manejo de HTTPError.\n\n**Requisitos:** Un endpoint HTTP(S) de confianza; personalizar el tratamiento del error."
+      }
+    },
+    "Base de datos": {
+      "_description": "Conexiones, sesiones y revisiones de esquema.",
+      "Conexión con SQLAlchemy": {
+        "_description": "Configuración del motor y uso de sesiones o transacciones.",
+        "Crear un motor con URL configurable": {
+          "description": "Prepara el motor para abrir conexiones a una base de datos.",
+          "body": [
+            "${1:engine} = create_engine(os.environ[\"${2:DATABASE_URL}\"])$0"
+          ],
+          "insertions": {
+            "start": [
+              "import os",
+              "from sqlalchemy import create_engine"
+            ]
+          },
+          "implementation": "Obtén la URL desde una variable de entorno y pásala a create_engine.\n\n**Requisitos:** SQLAlchemy y el controlador del motor; definir la URL en el entorno."
+        },
+        "Abrir una sesión con contexto": {
+          "description": "Delimita el uso de una sesión ORM.",
+          "body": [
+            "with Session(${1:engine}) as ${2:session}:",
+            "    ${3:pass}$0"
+          ],
+          "insertions": {
+            "start": [
+              "from sqlalchemy.orm import Session"
+            ]
+          },
+          "implementation": "Crea la sesión con el motor indicado y realiza el trabajo dentro del contexto.\n\n**Requisitos:** SQLAlchemy y un motor existente; cerrar la sesión no confirma cambios."
+        },
+        "Ejecutar una transacción con sesión": {
+          "description": "Aplica cambios ORM como una unidad.",
+          "body": [
+            "with Session(${1:engine}) as session, session.begin():",
+            "    ${2:pass}$0"
+          ],
+          "insertions": {
+            "start": [
+              "from sqlalchemy.orm import Session"
+            ]
+          },
+          "implementation": "Abre una sesión y delimita la transacción con begin; una excepción provoca la reversión.\n\n**Requisitos:** SQLAlchemy y un motor existente; confirma al salir sin error."
+        }
+      },
+      "Migraciones con Alembic": {
+        "_description": "Metadatos y cuerpos de las revisiones del esquema.",
+        "Vincular los metadatos en env.py": {
+          "description": "Permite que Alembic compare el esquema con los modelos.",
+          "body": [
+            "target_metadata = Base.metadata$0"
+          ],
+          "insertions": {
+            "start": [
+              "from app.models import Base"
+            ]
+          },
+          "implementation": "Asigna los metadatos de la base declarativa a target_metadata de la revisión del entorno.\n\n**Requisitos:** Alembic inicializado y base declarativa; sustituir la asignación existente en env.py e importar los modelos para registrar su metadata."
+        },
+        "Definir upgrade y downgrade de una revisión": {
+          "description": "Define los dos sentidos de un cambio de esquema.",
+          "body": [
+            "def upgrade():",
+            "    ${1:pass}",
+            "",
+            "",
+            "def downgrade():",
+            "    ${2:pass}$0"
+          ],
+          "implementation": "Completa por separado las operaciones de avance y sus inversas en la revisión.\n\n**Requisitos:** Alembic y una revisión existente; conservar sus identificadores y completar ambas operaciones."
+        }
+      }
+    },
+    "API REST con FastAPI": {
+      "_description": "Aplicaciones, rutas y validación de entradas HTTP.",
+      "Crear una aplicación mínima": {
+        "description": "Publica una aplicación ASGI con una ruta sencilla.",
+        "body": [
+          "${1:app} = FastAPI()",
+          "",
+          "",
+          "@${1}.get(\"${2:/path}\")",
+          "def ${3:read_resource}():",
+          "    return ${4:{\\}}$0"
+        ],
+        "insertions": {
+          "start": [
+            "from fastapi import FastAPI"
+          ]
+        },
+        "implementation": "Instancia FastAPI y declara el método y la ruta sobre la aplicación.\n\n**Requisitos:** FastAPI instalado; un servidor ASGI para ejecutar la aplicación."
+      },
+      "Definir un router y registrarlo": {
+        "description": "Agrupa rutas bajo un prefijo común.",
+        "body": [
+          "${1:router} = APIRouter(prefix=\"${2:/prefix}\")",
+          "${3:app}.include_router(${1})$0"
+        ],
+        "insertions": {
+          "start": [
+            "from fastapi import APIRouter"
+          ]
+        },
+        "implementation": "Crea un APIRouter y regístralo en la aplicación con include_router.\n\n**Requisitos:** FastAPI y una aplicación existente."
+      },
+      "Recibir y validar un cuerpo JSON": {
+        "description": "Valida la entrada JSON antes de procesar una petición.",
+        "body": [
+          "class ${1:Payload}(BaseModel):",
+          "    ${2:field_name}: ${3:str}",
+          "",
+          "",
+          "@${4:app}.post(\"${5:/path}\")",
+          "def ${6:create_resource}(payload: ${1}):",
+          "    return payload$0"
+        ],
+        "insertions": {
+          "start": [
+            "from pydantic import BaseModel"
+          ]
+        },
+        "implementation": "Declara el modelo y úsalo como tipo de entrada del endpoint.\n\n**Requisitos:** FastAPI, Pydantic y una aplicación existente."
+      }
+    },
+    "Pruebas": {
+      "_description": "Fixtures, parametrización y pruebas de rutas HTTP.",
+      "Fixture reutilizable con pytest": {
+        "description": "Comparte la preparación de datos entre pruebas.",
+        "body": [
+          "@pytest.fixture",
+          "def ${1:resource}():",
+          "    return ${2:{\\}}$0"
+        ],
+        "insertions": {
+          "start": [
+            "import pytest"
+          ]
+        },
+        "implementation": "Decora una función proveedora y solicita la fixture por nombre en las pruebas.\n\n**Requisitos:** pytest instalado; colocar la fixture en el módulo de pruebas o en conftest.py."
+      },
+      "Prueba parametrizada con pytest": {
+        "description": "Ejecuta una prueba con distintos pares de entrada y resultado.",
+        "body": [
+          "@pytest.mark.parametrize(\"value, expected\", ${1:[(0, 0)]})",
+          "def test_${2:behavior}(value, expected):",
+          "    assert ${3:evaluate}(value) == expected$0"
+        ],
+        "insertions": {
+          "start": [
+            "import pytest"
+          ]
+        },
+        "implementation": "Pasa las filas de casos al decorador y compara el valor calculado.\n\n**Requisitos:** pytest instalado; las filas deben coincidir con los parámetros del test."
+      },
+      "Probar un endpoint con TestClient": {
+        "description": "Ejercita una ruta FastAPI con una petición de prueba.",
+        "body": [
+          "def test_${1:endpoint}():",
+          "    with TestClient(${2:app}) as client:",
+          "        response = client.get(\"${3:/path}\")",
+          "    assert response.status_code == ${4:200}$0"
+        ],
+        "insertions": {
+          "start": [
+            "from fastapi.testclient import TestClient"
+          ]
+        },
+        "implementation": "Abre TestClient, consulta la ruta y comprueba el estado de la respuesta.\n\n**Requisitos:** FastAPI, httpx y una aplicación existente; usar un módulo de pruebas."
+      }
+    },
+    "Automatización": {
+      "_description": "Procesamiento por lotes y planificación de tareas periódicas.",
+      "Procesar archivos por lotes": {
+        "description": "Repite una operación para cada archivo que coincide con un patrón.",
+        "body": [
+          "for ${1:path} in sorted(Path(\"${2:directory}\").glob(\"${3:*.txt}\")):",
+          "    if not ${1}.is_file():",
+          "        continue",
+          "    ${4:process_file}(${1})$0"
+        ],
+        "insertions": {
+          "start": [
+            "from pathlib import Path"
+          ]
+        },
+        "implementation": "Recorre las rutas ordenadas, omite las que no son archivos e invoca el procesador.\n\n**Requisitos:** Biblioteca estándar de Python; completar los campos editables según el contexto."
+      },
+      "Crear una tarea periódica con sched": {
+        "description": "Repite una tarea con una espera configurable.",
+        "body": [
+          "scheduler = sched.scheduler(time.monotonic, time.sleep)",
+          "interval = ${1:60}",
+          "",
+          "",
+          "def run_periodically():",
+          "    ${2:run_task}()",
+          "    scheduler.enter(interval, 1, run_periodically)",
+          "",
+          "",
+          "scheduler.enter(interval, 1, run_periodically)",
+          "scheduler.run()$0"
+        ],
+        "insertions": {
+          "start": [
+            "import sched",
+            "import time"
+          ]
+        },
+        "implementation": "Programa la primera llamada y vuelve a agendarla después de que termine.\n\n**Requisitos:** La tarea debe retornar; el intervalo se cuenta desde el final de cada ejecución."
+      }
+    },
+    "Ciencia de datos": {
+      "_description": "Preparación, transformación y análisis de datos.",
+      "Carga de datos tabulares con pandas": {
+        "_description": "Lectura de hojas de cálculo y unión de tablas.",
+        "Cargar una tabla desde Excel": {
+          "description": "Carga una hoja de cálculo como tabla.",
+          "body": [
+            "${1:dataframe} = pd.read_excel(\"${2:path.xlsx}\", sheet_name=${3:0})$0"
+          ],
+          "insertions": {
+            "start": [
+              "import pandas as pd"
+            ]
+          },
+          "implementation": "Indica la ruta y la hoja que pandas debe leer.\n\n**Requisitos:** pandas y un motor compatible con el archivo, como openpyxl para XLSX."
+        },
+        "Unir dos tablas por clave": {
+          "description": "Combina filas de dos DataFrames mediante una columna común.",
+          "body": [
+            "${1:joined} = ${2:left_frame}.merge(",
+            "    ${3:right_frame},",
+            "    on=\"${4:key}\",",
+            "    how=\"${5:inner}\",",
+            ")$0"
+          ],
+          "implementation": "Especifica los dos objetos, la clave y la modalidad de unión.\n\n**Requisitos:** Dos DataFrames con la clave indicada; revisar si hay claves duplicadas."
+        }
+      },
+      "Operaciones con arreglos con NumPy": {
+        "_description": "Creación, cambio de forma, selección y resumen de arreglos.",
+        "Crear un arreglo": {
+          "description": "Representa datos como un arreglo NumPy.",
+          "body": [
+            "${1:array} = np.array(${2:values})$0"
+          ],
+          "insertions": {
+            "start": [
+              "import numpy as np"
+            ]
+          },
+          "implementation": "Pasa los valores al constructor y guarda el arreglo resultante.\n\n**Requisitos:** NumPy e inputs compatibles con el tipo y forma del arreglo."
+        },
+        "Cambiar dimensiones": {
+          "description": "Cambia la organización dimensional de un arreglo.",
+          "body": [
+            "${1:reshaped} = ${2:array}.reshape(${3:shape})$0"
+          ],
+          "implementation": "Pasa la forma deseada a reshape sin alterar la cantidad de elementos.\n\n**Requisitos:** Un arreglo NumPy; la nueva forma debe conservar el número de elementos."
+        },
+        "Seleccionar elementos por máscara": {
+          "description": "Conserva elementos de un arreglo que cumplen una condición.",
+          "body": [
+            "${1:selected} = ${2:array}[${3:mask}]$0"
+          ],
+          "implementation": "Indexa el arreglo con una máscara booleana compatible.\n\n**Requisitos:** Un arreglo NumPy y una máscara booleana de forma compatible."
+        },
+        "Resumir por eje": {
+          "description": "Reduce un eje de un arreglo mediante una suma.",
+          "body": [
+            "${1:summary} = ${2:array}.sum(axis=${3:0})$0"
+          ],
+          "implementation": "Indica el eje que debe eliminarse durante la agregación.\n\n**Requisitos:** Un arreglo NumPy y un eje válido."
+        }
+      },
+      "Machine Learning": {
+        "_description": "Carga, separación, entrenamiento y evaluación de modelos.",
+        "Carga de datos": {
+          "_description": "Preparación de una tabla y separación de sus características y objetivo.",
+          "Cargar CSV con pandas": {
+            "description": "Carga un CSV como tabla para preparar un modelo.",
+            "body": [
+              "${1:dataframe} = pd.read_csv(\"${2:path.csv}\")$0"
+            ],
+            "insertions": {
+              "start": [
+                "import pandas as pd"
+              ]
+            },
+            "implementation": "Indica la ruta y conserva el DataFrame que devuelve el lector.\n\n**Requisitos:** pandas y un archivo CSV con encabezados."
+          },
+          "Separar características y objetivo": {
+            "description": "Separa los predictores de la variable que debe aprender el modelo.",
+            "body": [
+              "target_column = \"${1:target}\"",
+              "${2:X} = ${3:dataframe}.drop(columns=[target_column])",
+              "${4:y} = ${3}[target_column]$0"
+            ],
+            "implementation": "Excluye la columna objetivo de X y úsala como y.\n\n**Requisitos:** Un DataFrame con la columna objetivo indicada."
+          }
+        },
+        "Separación de entrenamiento/prueba": {
+          "description": "Separa las muestras antes de ajustar el modelo o cualquier preprocesamiento que aprenda de los datos.",
+          "body": [
+            "${1:X_train}, ${2:X_test}, ${3:y_train}, ${4:y_test} = train_test_split(",
+            "    ${5:X},",
+            "    ${6:y},",
+            "    test_size=${7:0.2},",
+            "    random_state=${8:42},",
+            "    stratify=${6},",
+            ")$0"
+          ],
+          "insertions": {
+            "start": [
+              "from sklearn.model_selection import train_test_split"
+            ]
+          },
+          "implementation": "Configura la proporción y semilla; conserva la distribución de las clases mediante estratificación.\n\n**Requisitos:** Requiere scikit-learn, datos `X` e identidades de clase `y` alineadas, y suficientes ejemplos por clase. Ejemplo de clasificación con muestras independientes; no usar tal cual para series temporales."
+        },
+        "Entrenamiento de modelos": {
+          "_description": "Ajuste de modelos para clasificación, regresión o agrupamiento.",
+          "Clasificación": {
+            "_description": "Modelos que estiman categorías a partir de características.",
+            "Regresión logística": {
+              "description": "Ajusta un clasificador lineal a ejemplos etiquetados.",
+              "body": [
+                "${1:model} = LogisticRegression(max_iter=${2:1000})",
+                "${1}.fit(${3:X_train}, ${4:y_train})$0"
+              ],
+              "insertions": {
+                "start": [
+                  "from sklearn.linear_model import LogisticRegression"
+                ]
+              },
+              "implementation": "Crea el modelo, fija un límite de iteraciones y llama a fit.\n\n**Requisitos:** scikit-learn, características numéricas y etiquetas; escalar cuando corresponda usando solo datos de entrenamiento."
+            },
+            "Árbol de decisión": {
+              "description": "Entrena un árbol de decisión para clasificación.",
+              "body": [
+                "${1:model} = DecisionTreeClassifier(",
+                "    max_depth=${2:3},",
+                "    random_state=${3:42},",
+                ")",
+                "${1}.fit(${4:X_train}, ${5:y_train})$0"
+              ],
+              "insertions": {
+                "start": [
+                  "from sklearn.tree import DecisionTreeClassifier"
+                ]
+              },
+              "implementation": "Limita la profundidad del árbol y ajusta el estimador con las características y etiquetas.\n\n**Requisitos:** Requiere scikit-learn, características de entrenamiento y sus etiquetas de clase."
+            }
+          },
+          "Regresión": {
+            "_description": "Modelos que estiman valores numéricos.",
+            "Regresión lineal": {
+              "description": "Ajusta una relación lineal a un objetivo continuo.",
+              "body": [
+                "${1:model} = LinearRegression()",
+                "${1}.fit(${2:X_train}, ${3:y_train})$0"
+              ],
+              "insertions": {
+                "start": [
+                  "from sklearn.linear_model import LinearRegression"
+                ]
+              },
+              "implementation": "Instancia el estimador y ajusta los coeficientes con los datos de entrenamiento.\n\n**Requisitos:** scikit-learn, características numéricas y objetivo continuo."
+            },
+            "Ridge": {
+              "description": "Ajusta una regresión lineal con penalización sobre los coeficientes.",
+              "body": [
+                "${1:model} = Ridge(alpha=${2:1.0})",
+                "${1}.fit(${3:X_train}, ${4:y_train})$0"
+              ],
+              "insertions": {
+                "start": [
+                  "from sklearn.linear_model import Ridge"
+                ]
+              },
+              "implementation": "Selecciona la intensidad de regularización y ajusta el modelo.\n\n**Requisitos:** scikit-learn y objetivo continuo; considerar el escalado dentro de un pipeline."
+            }
+          },
+          "Agrupamiento": {
+            "_description": "Modelos que agrupan muestras sin etiquetas previas.",
+            "K-means": {
+              "description": "Agrupa muestras por cercanía a centroides.",
+              "body": [
+                "${1:model} = KMeans(n_clusters=${2:3}, random_state=42)",
+                "${1}.fit(${3:X})$0"
+              ],
+              "insertions": {
+                "start": [
+                  "from sklearn.cluster import KMeans"
+                ]
+              },
+              "implementation": "Elige el número de grupos y ajusta el modelo a las características.\n\n**Requisitos:** scikit-learn y características numéricas; revisar escalas y número de grupos."
+            }
+          }
+        },
+        "Evaluación": {
+          "_description": "Cálculo y visualización de resultados del modelo.",
+          "Métricas": {
+            "_description": "Puntuaciones para comparar predicciones o agrupamientos.",
+            "Clasificación: precisión y F1": {
+              "description": "Resume aciertos de clase y equilibrio entre precisión y exhaustividad.",
+              "body": [
+                "${1:precision} = precision_score(",
+                "    ${2:y_true}, ${3:y_pred}, average=\"macro\", zero_division=0",
+                ")",
+                "${4:f1} = f1_score(${2}, ${3}, average=\"macro\", zero_division=0)$0"
+              ],
+              "insertions": {
+                "start": [
+                  "from sklearn.metrics import precision_score, f1_score"
+                ]
+              },
+              "implementation": "Calcula ambas puntuaciones sobre predicciones alineadas y promedia por clase.\n\n**Requisitos:** scikit-learn y etiquetas alineadas; macro pondera las clases por igual."
+            },
+            "Regresión: MAE y R²": {
+              "description": "Mide el error absoluto y el ajuste de una regresión.",
+              "body": [
+                "${1:mae} = mean_absolute_error(${2:y_true}, ${3:y_pred})",
+                "${4:r_squared} = r2_score(${2}, ${3})$0"
+              ],
+              "insertions": {
+                "start": [
+                  "from sklearn.metrics import mean_absolute_error, r2_score"
+                ]
+              },
+              "implementation": "Compara valores reales y predichos con MAE y R².\n\n**Requisitos:** scikit-learn, valores continuos alineados y al menos dos observaciones para R²."
+            },
+            "Agrupamiento: silueta": {
+              "description": "Estima si las muestras están bien separadas entre grupos.",
+              "body": [
+                "${1:score} = silhouette_score(${2:X}, ${3:labels})$0"
+              ],
+              "insertions": {
+                "start": [
+                  "from sklearn.metrics import silhouette_score"
+                ]
+              },
+              "implementation": "Pasa las características y las etiquetas de agrupamiento a la métrica.\n\n**Requisitos:** scikit-learn; usar el mismo espacio de características del agrupamiento y entre 2 y n − 1 grupos."
+            }
+          },
+          "Gráficos": {
+            "_description": "Vistas de errores y relación entre resultados reales y predichos.",
+            "Matriz de confusión con seaborn": {
+              "description": "Muestra dónde se confunden las clases.",
+              "body": [
+                "matrix = confusion_matrix(${1:y_true}, ${2:y_pred})",
+                "_, ax = plt.subplots()",
+                "sns.heatmap(matrix, annot=True, fmt=\"d\", ax=ax)",
+                "ax.set(xlabel=\"Predicted\", ylabel=\"Actual\")",
+                "plt.show()$0"
+              ],
+              "insertions": {
+                "start": [
+                  "import matplotlib.pyplot as plt",
+                  "import seaborn as sns",
+                  "from sklearn.metrics import confusion_matrix"
+                ]
+              },
+              "implementation": "Construye la matriz con las etiquetas y visualiza el recuento por celda.\n\n**Requisitos:** Matplotlib, seaborn y scikit-learn; etiquetas reales y predichas alineadas."
+            },
+            "Valores reales vs. predichos con Matplotlib": {
+              "description": "Visualiza la relación entre observaciones y estimaciones.",
+              "body": [
+                "_, ax = plt.subplots()",
+                "ax.scatter(${1:y_true}, ${2:y_pred})",
+                "ax.set(xlabel=\"Actual\", ylabel=\"Predicted\")",
+                "plt.show()$0"
+              ],
+              "insertions": {
+                "start": [
+                  "import matplotlib.pyplot as plt"
+                ]
+              },
+              "implementation": "Dibuja los valores en un gráfico de dispersión con los ejes identificados.\n\n**Requisitos:** Matplotlib y dos series numéricas alineadas."
+            }
+          }
+        }
+      }
+    }
+  }
+}
